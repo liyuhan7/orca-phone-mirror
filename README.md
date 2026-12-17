@@ -6,6 +6,14 @@
 
 在 Orca 工作区右侧查看和控制手机。点击状态栏的 **手机投屏**，插件启动本机服务，在内置浏览器中打开投屏页面。再次点击可定位已有页面。无需安装 DSH。
 
+![Phone Mirror Cover](images/cover.webp)
+
+## 界面预览
+
+| 工作区右侧实时投屏 | 命令控制与插件设置 |
+| :---: | :---: |
+| ![实时投屏](images/mirror-workspace.png) | ![命令与设置](images/settings-commands.png) |
+
 ## 安装
 
 ### 通过 Orca CLI / GitHub 安装（推荐）

@@ -2,8 +2,26 @@
   "manifestVersion": 2,
   "id": "phone-mirror",
   "name": "Phone Mirror",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "在工作区右侧查看和控制 Android、iPhone 和 iPad。",
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Phone Mirror plugin cover showing Android and iOS devices wirelessly mirrored beside an Orca workspace"
+  },
+  "screenshots": [
+    {
+      "path": "images/mirror-workspace.png",
+      "alt": "Live Android screen mirrored in the right pane beside an Orca workspace with full device control toolbar",
+      "caption": "在 Orca 工作区右侧实时查看并操控手机画面",
+      "theme": "light"
+    },
+    {
+      "path": "images/settings-commands.png",
+      "alt": "Phone Mirror command palette entries and plugin settings for Android scrcpy and iOS wireless mirroring",
+      "caption": "命令面板快捷控制与音频、帧率、无线地址等精细设置",
+      "theme": "dark"
+    }
+  ],
   "execution": "trusted-worker",
   "main": "worker/main.mjs",
   "engines": {

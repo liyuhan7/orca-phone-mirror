@@ -6,6 +6,20 @@
 
 Open your phone beside the editor in Orca Desktop. The status bar command starts a loopback service and opens a right split in the built-in browser. The project runs independently of DSH.
 
+![Phone Mirror Cover](images/cover.webp)
+
+## Preview
+
+| Live Mirror Beside Workspace | Commands & Plugin Settings |
+| :---: | :---: |
+| ![Live Mirror](images/mirror-workspace.png) | ![Commands & Settings](images/settings-commands.png) |
+
+## Install
+
+```bash
+orca plugin install liyuhan7/orca-phone-mirror
+```
+
 ## Local setup
 
 1. Install Orca Desktop 1.4.312 or later, Node.js 20+ and the Orca CLI. The development platform is Windows.
