@@ -5,17 +5,53 @@
 import { EventEmitter } from 'node:events'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
-import { existsSync } from 'node:fs'
+import { createWriteStream, existsSync } from 'node:fs'
+import { mkdir, rename, stat } from 'node:fs/promises'
+import { homedir } from 'node:os'
+import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const pluginRoot = join(here, '..')
+const dataHome = process.env.ORCA_MIRROR_HOME ?? join(process.env.LOCALAPPDATA || homedir(), 'OrcaPhoneMirror')
 
 /** scrcpy-server 版本号。 */
 export const SCRCPY_VERSION = '5.0.1'
 
 export const BUNDLED_SERVER = join(pluginRoot, 'tools', 'scrcpy-server.jar')
+export const CACHED_SERVER = join(dataHome, 'tools', `scrcpy-server-v${SCRCPY_VERSION}.jar`)
+
+let scrcpyDownloadPromise = null
+
+/** 确保 scrcpy-server.jar 可用：优先使用配置路径或本地文件，否则从官方 Release 自动下载并缓存。 */
+export async function ensureScrcpyServer(configured = '', { timeoutMs = 120000 } = {}) {
+  const custom = String(configured ?? '').trim()
+  if (custom.length > 0) return custom
+  if (existsSync(BUNDLED_SERVER)) return BUNDLED_SERVER
+  if (existsSync(CACHED_SERVER)) return CACHED_SERVER
+  if (!scrcpyDownloadPromise) {
+    scrcpyDownloadPromise = (async () => {
+      const toolsDir = dirname(CACHED_SERVER)
+      await mkdir(toolsDir, { recursive: true })
+      const url = `https://github.com/Genymobile/scrcpy/releases/download/v${SCRCPY_VERSION}/scrcpy-server-v${SCRCPY_VERSION}`
+      const response = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) })
+      if (!response.ok || !response.body) {
+        throw new Error(`下载 scrcpy-server v${SCRCPY_VERSION} 失败：HTTP ${response.status}`)
+      }
+      const temp = `${CACHED_SERVER}.part`
+      await pipeline(Readable.fromWeb(response.body), createWriteStream(temp))
+      const info = await stat(temp).catch(() => ({ size: 0 }))
+      if (!info.size) throw new Error('scrcpy-server 下载不完整')
+      await rename(temp, CACHED_SERVER)
+      return CACHED_SERVER
+    })().finally(() => {
+      scrcpyDownloadPromise = null
+    })
+  }
+  return scrcpyDownloadPromise
+}
 
 /** 在 127.0.0.1 上申请一个空闲端口。 */
 function freePort() {

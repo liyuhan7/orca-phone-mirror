@@ -4,7 +4,7 @@ import { connect as netConnect } from 'node:net'
 import { createSocket as udpConnect } from 'node:dgram'
 import { networkInterfaces } from 'node:os'
 import { Adb, BUNDLED_ADB, ensurePlatformTools, hasAdbOnPath, resolveAdb } from '../../adb.js'
-import { BUNDLED_SERVER, ScreencapSession, SCRCPY_VERSION } from '../../session.js'
+import { ensureScrcpyServer, ScreencapSession, SCRCPY_VERSION } from '../../session.js'
 import { AndroidDirectSession } from './direct-session.js'
 
 const HOST_PORT = /^[A-Za-z0-9._-]+:\d{1,5}$/
@@ -232,7 +232,7 @@ export function createAndroidProvider({ getSettings, warn }) {
     await clearReverse(serial)
     const cfg = getSettings()
     const resolvedMode = mode ?? cfg.mode
-    const jar = cfg.serverJar.length > 0 ? cfg.serverJar : BUNDLED_SERVER
+    const jar = resolvedMode === 'screencap' ? '' : await ensureScrcpyServer(cfg.serverJar)
     const resolvedSize = maxSize ?? cfg.maxSize
     const wantAudio = cfg.audio && !audioUnsupported.has(serial)
 
@@ -322,9 +322,12 @@ export function createAndroidProvider({ getSettings, warn }) {
     const { ip } = device
     await adb.run(['disconnect', `${ip}:5555`], { timeout: 5000 }).catch(() => {})
     const cfg = getSettings()
-    const jar = cfg.serverJar.length > 0 ? cfg.serverJar : BUNDLED_SERVER
+    const jar = await ensureScrcpyServer(cfg.serverJar).catch((error) => {
+      warn(`准备 scrcpy server 失败：${error.message}`)
+      return ''
+    })
     const remoteJar = `/data/local/tmp/orca-phone-mirror-${SCRCPY_VERSION}.jar`
-    await adb.pushJar(serial, jar, remoteJar).catch((error) => warn(`预推 scrcpy server 失败：${error.message}`))
+    if (jar) await adb.pushJar(serial, jar, remoteJar).catch((error) => warn(`预推 scrcpy server 失败：${error.message}`))
     const tcp = await adb.run(['-s', serial, 'tcpip', '5555'], { timeout: 20000 })
     if (!tcp.ok) {
       const output = `${tcp.stdout}${tcp.stderr}`.trim()

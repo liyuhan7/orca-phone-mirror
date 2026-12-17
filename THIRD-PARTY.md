@@ -11,11 +11,10 @@
 - 来源：[Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) 的 release 产物 `scrcpy-server-<version>`
 - 许可：Apache License 2.0
 - 用途：在设备上执行，负责屏幕采集、H.264 编码与控制事件注入
-- 本仓库随 `tools/scrcpy-server.jar` 分发该二进制文件，未做任何修改
+- 仓库**不**随包分发该二进制文件，首次连接 Android 设备时由 `server/session.js` 从官方 Release 自动下载并缓存到用户数据目录
 - 许可全文：<https://www.apache.org/licenses/LICENSE-2.0>
 
-未包含该二进制也可使用：把 `serverJar` 配置项指向任意同版本的 `scrcpy-server` 文件，或把 `tools/scrcpy-server.jar`
-替换为你自己下载的版本。注意服务端版本必须与 `server/session.js` 中的 `SCRCPY_VERSION` 一致，否则服务端会拒绝启动。
+也可以手动把 `serverJar` 配置项指向任意同版本的 `scrcpy-server` 文件。注意服务端版本必须与 `server/session.js` 中的 `SCRCPY_VERSION` 一致，否则服务端会拒绝启动。
 
 ## Android SDK Platform-Tools（`adb`）
 
