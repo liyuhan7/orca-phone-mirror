@@ -1,0 +1,2 @@
+pymobiledevice3==11.74.0
+av==18.1.1

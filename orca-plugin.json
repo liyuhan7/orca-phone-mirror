@@ -1,0 +1,143 @@
+{
+  "manifestVersion": 2,
+  "id": "phone-mirror",
+  "name": "Phone Mirror",
+  "version": "0.1.2",
+  "description": "在工作区右侧查看和控制 Android、iPhone 和 iPad。",
+  "execution": "trusted-worker",
+  "main": "worker/main.mjs",
+  "engines": {
+    "orca": ">=1.4.312"
+  },
+  "capabilities": [
+    {
+      "kind": "settings:own"
+    }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "open",
+        "title": "手机投屏：打开投屏"
+      },
+      {
+        "id": "disconnect",
+        "title": "手机投屏：断开设备"
+      },
+      {
+        "id": "reconnect",
+        "title": "手机投屏：重新连接"
+      },
+      {
+        "id": "restart",
+        "title": "手机投屏：重启服务"
+      },
+      {
+        "id": "stop",
+        "title": "手机投屏：停止服务"
+      },
+      {
+        "id": "diagnose",
+        "title": "手机投屏：查看诊断信息"
+      },
+      {
+        "id": "settings",
+        "title": "手机投屏：查看设置"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "mirror",
+        "text": "手机投屏",
+        "tooltip": "在右侧分屏打开手机投屏",
+        "command": "open"
+      }
+    ],
+    "settings": [
+      {
+        "key": "adbPath",
+        "title": "ADB 可执行文件路径",
+        "default": "",
+        "type": "string"
+      },
+      {
+        "key": "mode",
+        "title": "安卓投屏模式",
+        "default": "auto",
+        "type": "string",
+        "enum": [
+          "auto",
+          "scrcpy",
+          "screencap"
+        ]
+      },
+      {
+        "key": "maxSize",
+        "title": "视频长边上限（像素）",
+        "default": 1280,
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4096
+      },
+      {
+        "key": "maxFps",
+        "title": "帧率上限",
+        "default": 60,
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 120
+      },
+      {
+        "key": "videoBitRate",
+        "title": "视频码率（bit/s）",
+        "default": 8000000,
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100000000
+      },
+      {
+        "key": "audio",
+        "title": "转发音频",
+        "default": true,
+        "type": "boolean"
+      },
+      {
+        "key": "iosWirelessHost",
+        "title": "iPhone 无线地址",
+        "default": "",
+        "type": "string"
+      },
+      {
+        "key": "screencapIntervalMs",
+        "title": "截图间隔（毫秒）",
+        "default": 260,
+        "type": "integer",
+        "minimum": 80,
+        "maximum": 5000
+      },
+      {
+        "key": "serverJar",
+        "title": "scrcpy 服务端文件路径",
+        "default": "",
+        "type": "string"
+      },
+      {
+        "key": "theme",
+        "title": "投屏页面外观",
+        "default": "system",
+        "type": "string",
+        "enum": [
+          "system",
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "key": "autoConnect",
+        "title": "打开时连接上次已授权的设备",
+        "default": false,
+        "type": "boolean"
+      }
+    ]
+  }
+}
