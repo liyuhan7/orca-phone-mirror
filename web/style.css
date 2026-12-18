@@ -6,17 +6,19 @@ body {
   --surface: light-dark(#fafafa,#19191c);
   --line: light-dark(#dedee4,#36363d);
   --muted: light-dark(#62646f,#abaeb8);
-  --accent: light-dark(#4f46d0,#aaa2ff);
+  --ink: light-dark(#24252b,#eeeeef);
+  --accent: var(--ink);
+  --dsw-alias-label-primary:var(--ink);
   --dsw-alias-label-secondary:var(--muted);
   --dsw-alias-border-l2:var(--line);
   --dsw-radius-md:8px;
   --dsw-radius-lg:10px;
   --dsw-radius-sm:6px;
-  background:var(--surface); color:light-dark(#24252b,#eeeeef);
+  background:var(--surface); color:var(--ink);
 }
 #root .dpm-panel { margin:0; height:100%; padding:12px; gap:10px; border:none; border-radius:0 }
 #root .dpm-stage:not(.dpm-stage--running):not(.dpm-stage--fullscreen) {
-  background:radial-gradient(ellipse at center,light-dark(#efeff8,#262631),transparent 74%),
+  background:radial-gradient(ellipse at center,light-dark(#f1f1f3,#232327),transparent 74%),
     radial-gradient(var(--line) .75px,transparent 1px) 50% 50% / 16px 16px;
   border:1px solid var(--line); box-shadow:none
 }
@@ -24,11 +26,19 @@ body {
   border:2px solid var(--line); background:var(--surface); box-shadow:0 12px 26px #1412280d }
 #root .dpm-empty-device__text { color:var(--muted); line-height:1.8; overflow-wrap:anywhere }
 #root .dpm-empty-device__notch,#root .dpm-empty-device__bar { background:var(--line) }
-#root .dpm-empty-device__badge { border:none; background:light-dark(#efedff,#36334b); color:var(--accent) }
+#root .dpm-empty-device__badge { border:none; background:light-dark(#ededf0,#2c2c32); color:var(--muted) }
 #root .dpm-empty-device__badge--ready { color:light-dark(#0e805e,#74d5b7); background:light-dark(#e2f7ed,#23382f) }
 #root .dpm-btn,#root .dpm-field { border-radius:6px }
-#root .dpm-btn--primary,.paused button { background:light-dark(#574bcd,#7364e3); color:white; border:0; border-radius:6px }
-#root .dpm-seg__btn--active { color:var(--accent); background:light-dark(#fff,#393940); font-weight:600 }
+#root .dpm-btn--primary,.paused button { background:light-dark(#24252b,#eeeeef); color:light-dark(#fff,#19191c); border:0; border-radius:6px }
+#root .dpm-btn--primary:hover:not(:disabled),.paused button:hover:not(:disabled) { background:light-dark(#383a44,#dcdce0) }
+#root .dpm-btn--active { border-color:var(--line); background:light-dark(rgba(0,0,0,0.06),rgba(255,255,255,0.1)); color:var(--ink) }
+#root .dpm-seg__btn--active { color:var(--ink); background:light-dark(#fff,#393940); font-weight:600 }
+#root .dpm-btn:focus,#root .dpm-btn:focus-visible,
+#root .dpm-seg__btn:focus,#root .dpm-seg__btn:focus-visible,
+#root .dpm-field:focus,#root .dpm-field:focus-visible,
+#root .dpm-volume:focus,#root .dpm-volume:focus-visible,
+.paused button:focus,.paused button:focus-visible { outline:none }
+#root .dpm-field:focus { border-color:var(--line) }
 #root .dpm-dock { border:0; padding:0; background:transparent; gap:9px }
 #root .dpm-tools { justify-content:center }
 #root .dpm-select { min-width:0; text-overflow:ellipsis }
